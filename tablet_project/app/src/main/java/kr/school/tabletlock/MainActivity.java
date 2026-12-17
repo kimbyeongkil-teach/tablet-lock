@@ -75,7 +75,17 @@ public class MainActivity extends Activity {
     public void onWindowFocusChanged(boolean f) { super.onWindowFocusChanged(f); if (f) hideBars(); }
 
     @Override
-    public void onBackPressed() { /* blocked */ }
+    protected void onPause() {
+        super.onPause();
+        lockScreen();
+    }
+
+    private void lockScreen() {
+        if (web != null) web.evaluateJavascript("window.lockNow&&lockNow()", null);
+    }
+
+    @Override
+    public void onBackPressed() { lockScreen(); }
 
     class Bridge {
         @JavascriptInterface public void unpin() {
