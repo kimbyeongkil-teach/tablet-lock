@@ -1,0 +1,15 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'kr.school.tabletlock'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'kr.school.tabletlock'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    aaptOptions { noCompress 'mp4' }
+}
+dependencies { implementation 'androidx.webkit:webkit:1.11.0' }

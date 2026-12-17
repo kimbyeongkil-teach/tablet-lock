@@ -1,0 +1,211 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>태블릿</title>
+<style>
+:root{--ink:#fff;--accent:#5aa0ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;font-family:"Noto Sans KR","Malgun Gothic",sans-serif;background:#000;color:#fff}
+.screen{position:fixed;inset:0;display:none;flex-direction:column}
+.screen.on{display:flex}
+
+/* ---------- LOCK ---------- */
+#lock{background:radial-gradient(1200px 800px at 50% 20%,#1b2a4a 0%,#0a1120 70%);
+  align-items:center;justify-content:center}
+#lock .clock{text-align:center;margin-bottom:36px}
+#lock .time{font-size:68px;font-weight:300;letter-spacing:2px}
+#lock .date{font-size:17px;color:#9fb3d6;margin-top:4px}
+#lock .lead{font-size:18px;color:#c7d6ef;margin-bottom:18px;display:flex;align-items:center;gap:8px}
+.dots{display:flex;gap:16px;margin-bottom:28px}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid #7f93b8;transition:.1s}
+.dots i.f{background:#fff;border-color:#fff}
+.pad{display:grid;grid-template-columns:repeat(3,86px);gap:18px}
+.key{width:86px;height:86px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);
+  color:#fff;font-size:30px;font-weight:500;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.key:active{background:rgba(255,255,255,.22)}
+.key.blank{background:transparent;border:0;pointer-events:none}
+.key.sm{font-size:15px}
+#lockMsg{height:22px;color:#ff8a8a;font-size:15px;margin-top:16px}
+.shake{animation:sh .35s}
+@keyframes sh{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+
+/* ---------- HOME ---------- */
+#home{background:linear-gradient(160deg,#2a3f6b,#111a2e);align-items:center;justify-content:center}
+#home .top{position:absolute;top:18px;left:0;right:0;text-align:center;color:#dfe8f8;font-size:15px}
+.icon{display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer}
+.folder{width:150px;height:120px;position:relative;filter:drop-shadow(0 8px 16px rgba(0,0,0,.4))}
+.folder .b{position:absolute;inset:14px 0 0;background:linear-gradient(#ffd34d,#f5b301);border-radius:12px}
+.folder .t{position:absolute;top:4px;left:8px;width:62px;height:24px;background:#f5b301;border-radius:8px 8px 0 0}
+.icon .nm{font-size:20px;font-weight:700}
+.icon:active{transform:scale(.96)}
+
+/* ---------- FOLDER ---------- */
+#folder{background:#0f1626}
+#folder .bar{height:58px;display:flex;align-items:center;gap:14px;padding:0 16px;background:#16233c;border-bottom:1px solid #223550}
+.back{width:42px;height:42px;border-radius:10px;background:#20324f;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer}
+#folder .bar .ttl{font-size:19px;font-weight:700}
+#folder .files{flex:1;padding:26px;display:flex;flex-wrap:wrap;gap:24px;align-content:flex-start}
+.file{width:170px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px}
+.thumb{width:170px;height:110px;border-radius:12px;background:#000;border:1px solid #2a3f63;
+  display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.thumb .play{width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.9);
+  display:flex;align-items:center;justify-content:center}
+.thumb .play::after{content:"";border-left:18px solid #16233c;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.file .fn{font-size:15px;text-align:center;color:#dfe8f8}
+.file:active{transform:scale(.97)}
+
+/* ---------- PLAYER ---------- */
+#player{background:#000;align-items:center;justify-content:center}
+#player video{width:100%;height:100%;object-fit:contain;background:#000}
+#player .pbar{position:absolute;top:0;left:0;right:0;height:56px;display:flex;align-items:center;gap:14px;
+  padding:0 16px;background:linear-gradient(#000a,transparent);z-index:5}
+#player .pbar .ttl{font-size:17px}
+#replay{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:5;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;
+  padding:12px 22px;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer;display:none}
+
+/* ---------- ADMIN ---------- */
+#admin{background:rgba(5,10,20,.95);align-items:center;justify-content:center;z-index:50}
+#admin h2{margin:0 0 6px}
+#admin .sub{color:#9fb3d6;font-size:14px;margin-bottom:14px}
+#admin input{font-size:26px;letter-spacing:10px;text-align:center;width:220px;padding:12px;border-radius:12px;
+  border:1px solid #2a3f63;background:#0f1626;color:#fff;margin-bottom:8px}
+#adminMsg{color:#ff8a8a;font-size:14px;height:20px;margin-bottom:8px}
+#admin .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:380px}
+#admin button{border-radius:10px;padding:12px 16px;font-size:15px;font-weight:700;cursor:pointer;border:1px solid #2a3f63;background:#16233c;color:#fff}
+#admin button.p{background:var(--accent);color:#04121f;border:0}
+#hot{position:fixed;top:0;right:0;width:70px;height:70px;z-index:60}
+</style></head>
+<body>
+
+<!-- LOCK -->
+<div id="lock" class="screen on">
+  <div class="clock"><div class="time" id="clk">00:00</div><div class="date" id="dt"></div></div>
+  <div class="lead">🔒 암호를 입력하세요</div>
+  <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+  <div class="pad" id="pad"></div>
+  <div id="lockMsg"></div>
+</div>
+
+<!-- HOME -->
+<div id="home" class="screen">
+  <div class="top" id="homeTop"></div>
+  <div class="icon" id="folderIcon">
+    <div class="folder"><div class="t"></div><div class="b"></div></div>
+    <div class="nm">영상</div>
+  </div>
+</div>
+
+<!-- FOLDER -->
+<div id="folder" class="screen">
+  <div class="bar"><div class="back" data-to="home">‹</div><div class="ttl">영상</div></div>
+  <div class="files">
+    <div class="file" id="fileItem">
+      <div class="thumb"><div class="play"></div></div>
+      <div class="fn">숭덕이의 영상.mp4</div>
+    </div>
+  </div>
+</div>
+
+<!-- PLAYER -->
+<div id="player" class="screen">
+  <div class="pbar"><div class="back" data-to="folder">‹</div><div class="ttl">숭덕이의 영상</div></div>
+  <video id="vid" playsinline webkit-playsinline controls preload="auto">
+    <source src="video/sungduk.mp4" type="video/mp4">
+  </video>
+  <button id="replay">↻ 다시 보기</button>
+</div>
+
+<!-- ADMIN -->
+<div id="admin" class="screen">
+  <h2>관리자</h2>
+  <div class="sub">관리자 암호를 입력하세요</div>
+  <input id="adminIn" inputmode="numeric" maxlength="8" autocomplete="off">
+  <div id="adminMsg"></div>
+  <div class="row" id="adminGate">
+    <button class="p" id="adminOk">확인</button>
+    <button id="adminCancel">취소</button>
+  </div>
+  <div class="row" id="adminMenu" style="display:none">
+    <button id="unpinBtn">앱 고정 풀기 (나가기)</button>
+    <button id="repinBtn">다시 잠그기</button>
+    <button id="toLock">잠금 화면으로</button>
+    <button id="chgPin">학생 암호 변경</button>
+    <button id="adminClose">닫기</button>
+  </div>
+</div>
+
+<div id="hot"></div>
+
+<script>
+const LS='tablet_lock_v1';
+const DEFAULT={unlock:'0515', admin:'0811'};
+let cfg=load();
+function load(){try{const v=JSON.parse(localStorage.getItem(LS));if(v&&v.unlock)return v;}catch(e){}return {...DEFAULT};}
+function save(){try{localStorage.setItem(LS,JSON.stringify(cfg));}catch(e){}}
+const $=s=>document.querySelector(s);
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$('#'+id).classList.add('on');}
+
+/* clock */
+function tick(){const d=new Date();
+  $('#clk').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  const wd=['일','월','화','수','목','금','토'][d.getDay()];
+  $('#dt').textContent=(d.getMonth()+1)+'월 '+d.getDate()+'일 '+wd+'요일';
+  $('#homeTop').textContent=$('#clk').textContent;}
+tick(); setInterval(tick,1000);
+
+/* lock keypad */
+let buf='';
+const keys=['1','2','3','4','5','6','7','8','9','blank','0','del'];
+const pad=$('#pad');
+keys.forEach(k=>{const b=document.createElement('div');
+  if(k==='blank'){b.className='key blank';}
+  else if(k==='del'){b.className='key sm';b.textContent='지움';b.onclick=()=>{buf=buf.slice(0,-1);drawDots();};}
+  else{b.className='key';b.textContent=k;b.onclick=()=>press(k);}
+  pad.appendChild(b);});
+function drawDots(){const dd=$('#dots').children;for(let i=0;i<4;i++)dd[i].className=i<buf.length?'f':'';}
+function press(d){ if(buf.length>=4)return; buf+=d; drawDots();
+  if(buf.length===4){ setTimeout(check,120); } }
+function check(){ if(buf===cfg.unlock){ buf='';drawDots();$('#lockMsg').textContent='';show('home'); }
+  else { $('#lockMsg').textContent='암호가 틀렸습니다'; $('#lock').classList.add('shake');
+    setTimeout(()=>{$('#lock').classList.remove('shake');buf='';drawDots();},400); } }
+
+/* navigation */
+$('#folderIcon').onclick=()=>show('folder');
+$('#fileItem').onclick=()=>{ show('player'); const v=$('#vid'); try{v.currentTime=0;v.play();}catch(e){} };
+document.querySelectorAll('.back').forEach(b=>b.onclick=()=>{
+  const to=b.dataset.to; if(to==='folder'){const v=$('#vid');v.pause();} show(to); });
+const vid=$('#vid');
+vid.addEventListener('ended',()=>{$('#replay').style.display='block';});
+vid.addEventListener('play',()=>{$('#replay').style.display='none';});
+$('#replay').onclick=()=>{vid.currentTime=0;vid.play();};
+
+/* admin: long-press hot corner */
+let pt=null;
+const hot=$('#hot');
+hot.addEventListener('touchstart',startHold); hot.addEventListener('mousedown',startHold);
+hot.addEventListener('touchend',cancelHold); hot.addEventListener('mouseup',cancelHold);
+hot.addEventListener('touchmove',cancelHold);
+function startHold(){ pt=setTimeout(openAdmin,2500); }
+function cancelHold(){ if(pt){clearTimeout(pt);pt=null;} }
+function openAdmin(){ $('#adminIn').value=''; $('#adminMsg').textContent='';
+  $('#adminGate').style.display='flex'; $('#adminMenu').style.display='none';
+  show('admin'); setTimeout(()=>$('#adminIn').focus(),60); }
+$('#adminOk').onclick=()=>{ if($('#adminIn').value.trim()===cfg.admin){
+    $('#adminGate').style.display='none'; $('#adminMenu').style.display='flex'; $('#adminMsg').textContent=''; }
+  else { $('#adminMsg').textContent='관리자 암호가 틀렸습니다'; $('#adminIn').value=''; } };
+$('#adminIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#adminOk').click();}});
+$('#adminCancel').onclick=()=>backFromAdmin();
+$('#adminClose').onclick=()=>backFromAdmin();
+function backFromAdmin(){ show($('#home').dataset.seen==='1'?'home':'lock'); }
+$('#toLock').onclick=()=>{ buf='';drawDots(); show('lock'); };
+$('#chgPin').onclick=()=>{ const n=prompt('학생 잠금 암호(숫자 4자리)', cfg.unlock);
+  if(n && /^[0-9]{4}$/.test(n)){ cfg.unlock=n; save(); alert('암호를 '+n+' 로 바꿨어요.'); } };
+$('#unpinBtn').onclick=()=>{ try{window.AndroidApp&&AndroidApp.unpin();}catch(e){} $('#adminMsg').textContent='앱 고정을 풀었어요. 홈 버튼으로 나갈 수 있어요.'; };
+$('#repinBtn').onclick=()=>{ try{window.AndroidApp&&AndroidApp.pin();}catch(e){} $('#adminMsg').textContent='다시 잠갔어요.'; };
+
+/* mark home as seen so admin-close returns sensibly */
+$('#folderIcon').addEventListener('click',()=>{$('#home').dataset.seen='1';});
+show('lock');
+</script>
+</body></html>
